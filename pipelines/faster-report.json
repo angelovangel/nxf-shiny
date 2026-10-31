@@ -27,6 +27,19 @@
       "help": "Sequencing platform. Auto-detected from FASTQ header if not specified."
     },
     {
+      "type": "selectInput",
+      "inputId": "context",
+      "label": "Read context",
+      "required": false,
+      "multiple": false,
+      "choices": [
+        "",
+        "short",
+        "long"
+      ],
+      "help": "Detect the library context in ~5000 reads (ONT: kit adapters/barcodes at read starts; Illumina: adapter read-through and indexes). 'short' shows only what was found, 'long' adds tables, plots and per-file view. Leave empty to skip."
+    },
+    {
       "type": "textInput",
       "inputId": "user",
       "label": "User",
