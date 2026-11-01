@@ -16,8 +16,8 @@
   },
   {
     "type": "shinyDirButton",
-    "inputId": "fastq",
-    "id": "fastq",
+    "inputId": "reads",
+    "id": "reads",
     "label": "Select fastq_pass folder",
     "title": "",
     "required": true
