@@ -444,9 +444,10 @@ server <- function(input, output, session) {
   # Render and update tmux sessions table
   ##################################
   output$table <- renderReactable({
+    # Render once with the current sessions (isolate: no re-render on every refresh);
+    # later changes are pushed with updateReactable() below.
     reactable(
-      empty_df,
-      # tmux_sessions(),
+      isolate(tmux_sessions()),
       pagination = FALSE, highlight = TRUE, height = 150, compact = T, fullWidth = T,
       selection = "single", onClick = "select", # defaultSelected = 1,
       theme = reactableTheme(
