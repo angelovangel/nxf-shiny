@@ -462,12 +462,21 @@ server <- function(input, output, session) {
     )
   })
 
+  # Push new data only when it actually changed. The current selection is read with isolate()
+  # (unthrottled), so clicking a row doesn't trigger a re-render and a stale throttled value
+  # never overwrites the selection the user just made (which caused the flicker).
+  last_table_data <- NULL
   observe({
-    invalidateLater(2000)
+    df <- tmux_sessions()
+    if (identical(df, last_table_data)) return()
+    last_table_data <<- df
+
+    sel <- isolate(row_sel())
+    sel <- sel[!is.na(sel) & sel <= nrow(df)]
     updateReactable(
       "table",
-      data = tmux_sessions(),
-      selected = row_selected(),
+      data = df,
+      selected = if (length(sel)) sel else NA,
       session = session
     )
   })
