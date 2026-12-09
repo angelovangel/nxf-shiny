@@ -46,8 +46,10 @@ card1 <- card(
   card_body(
     tags$div(
       class = "resizable",
-      style = "resize: vertical; overflow: auto; min-height: 100px; max-height: 50vh;",
-      reactableOutput("table")
+      # explicit height so the table (height 100%) follows the box when it is resized;
+      # overflow hidden: the table scrolls itself and keeps its header sticky
+      style = "resize: vertical; overflow: hidden; height: 180px; min-height: 100px; max-height: 80vh;",
+      reactableOutput("table", height = "100%")
     )
   )
 )
@@ -448,7 +450,7 @@ server <- function(input, output, session) {
     # later changes are pushed with updateReactable() below.
     reactable(
       isolate(tmux_sessions()),
-      pagination = FALSE, highlight = TRUE, height = 150, compact = T, fullWidth = T,
+      pagination = FALSE, highlight = TRUE, height = "100%", compact = T, fullWidth = T,
       selection = "single", onClick = "select", # defaultSelected = 1,
       theme = reactableTheme(
         rowSelectedStyle = list(backgroundColor = "#F3F4F6", boxShadow = "inset 2px 0 0 0 #0047AB;")
